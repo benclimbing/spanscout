@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SpanScout — Competitive Landscape & Positioning (One‑Pager, Light)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #ffffff;
+    --card: #ffffff;
+    --muted: #4b5563;
+    --text: #111827;
+    --accent: #1d4ed8;
+    --ok: #059669;
+    --warn: #b45309;
+    --border: #e5e7eb;
+    --shadow: rgba(17, 24, 39, 0.08);
+  }
+  html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family: Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+  .container { max-width: 1100px; margin: 32px auto; padding: 24px; background: var(--bg); border:1px solid var(--border); border-radius: 16px; box-shadow: 0 10px 30px var(--shadow); }
+  h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: .3px; }
+  .sub { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+  .pill { display:inline-block; padding:6px 10px; border-radius:999px; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; font-size:12px; margin-right:8px; }
+  .grid { display:grid; grid-template-columns: 1.2fr 1fr; gap:22px; }
+  .card { background: var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; }
+  h2 { font-size:18px; margin: 0 0 8px; }
+  p, li { line-height:1.45; font-size:14px; }
+  .list-tight li { margin: 6px 0; }
+  table { width:100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border-bottom:1px solid var(--border); padding:10px 8px; vertical-align: top; }
+  th { text-align:left; color:#111827; font-weight:600; position:sticky; top:0; background:#f9fafb; }
+  tr:hover td { background:#f9fafb; }
+  .badge-ok { color: var(--ok); }
+  .badge-warn { color: var(--warn); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .footer { color: var(--muted); font-size:12px; margin-top:10px; }
+  @media print {
+    body { background:#fff; }
+    .container { box-shadow:none; border-color:#d1d5db; }
+    th, td { border-color:#d1d5db; }
+    .footer { color:#111; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>SpanScout — Competitive Landscape & Positioning</h1>
+    <div class="sub">One‑pager · Nov 17, 2025 · Draft</div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Positioning Summary</h2>
+        <ul class="list-tight">
+          <li><strong>What SS is:</strong> A statewide, cross‑owner <em>overhead hazard feed</em> for roads (wires, signs/gantries, banners, low tree limbs), refreshed via aerial + street imagery with change‑detection.</li>
+          <li><strong>What SS is not:</strong> Engineer‑of‑record height certification for every site (sold separately via on‑demand verification).</li>
+          <li><strong>Core value:</strong> <span class="badge-ok">Risk triage + continuous monitoring</span> that narrows field verification to the 10–20% of miles that matter.</li>
+          <li><strong>Delivery:</strong> GIS layers & APIs with <span class="mono">height_bins</span>, <span class="mono">confidence</span>, <span class="mono">z_quality</span>, and change flags; route‑screening endpoints.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Buyer Pain We Solve</h2>
+        <ul class="list-tight">
+          <li><strong>DOTs/Turnpikes:</strong> Bridge tables exist; <em>non‑bridge</em> overhead hazards don’t—coverage is patchy & stale.</li>
+          <li><strong>Utilities/Comms:</strong> Asset patrols don’t yield a <em>road‑hazard layer</em> for joint‑use & make‑ready.</li>
+          <li><strong>Carriers/3PLs/Insurers:</strong> Truck‑safe routing covers bridges; spans & temporary overheads remain blind spots.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px;">
+      <h2>Market Map (Who Does What)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Vendor / Type</th>
+            <th>What They Offer</th>
+            <th>Overhead Scope</th>
+            <th>Coverage & Refresh</th>
+            <th>Delivery</th>
+            <th>Notes vs. SS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Trimble MAPS (PC*MILER)</strong><br><span class="muted">Trucking routing data</span></td>
+            <td>Truck‑grade maps incl. bridge clearances & restrictions</td>
+            <td>Bridges primarily</td>
+            <td>Nationwide; commercial cadence</td>
+            <td>SDK/APIs, data feeds</td>
+            <td>Great for routing; <span class="badge-warn">no unified span/wire feed</span></td>
+          </tr>
+          <tr>
+            <td><strong>ProMiles</strong><br><span class="muted">Permitting & routing</span></td>
+            <td>Clearance data & permit routing for carriers</td>
+            <td>Bridges; curated hazards</td>
+            <td>Nationwide; curated updates</td>
+            <td>Platform/APIs</td>
+            <td>Similar gap: <em>non‑bridge overheads</em> not comprehensive</td>
+          </tr>
+          <tr>
+            <td><strong>NV5 / Woolpert / Fugro</strong><br><span class="muted">Geo‑engineering vendors</span></td>
+            <td>LiDAR/imagery programs; engineering‑grade measurements</td>
+            <td>Owner assets; project‑based</td>
+            <td>By project/contract</td>
+            <td>Reports, CAD/GIS deliverables</td>
+            <td>High precision; <span class="badge-warn">not continuous statewide feed</span></td>
+          </tr>
+          <tr>
+            <td><strong>AiDash</strong><br><span class="muted">Sat + AI for utilities</span></td>
+            <td>Vegetation & encroachment risk near powerlines</td>
+            <td>Utility corridors</td>
+            <td>Global; periodic refresh</td>
+            <td>Dashboard/APIs</td>
+            <td>Utility‑centric; <em>road‑hazards</em> not the product</td>
+          </tr>
+          <tr>
+            <td><strong>Nearmap</strong><br><span class="muted">Aerial provider</span></td>
+            <td>High‑GSD imagery; mark‑up & measurement</td>
+            <td>Visual inspection; no statewide hazard feed</td>
+            <td>Metro‑focused, multiple captures/yr</td>
+            <td>Web app, APIs</td>
+            <td>Great source; SS adds <em>detection + aggregation</em></td>
+          </tr>
+          <tr>
+            <td><strong>Skydio & drone vendors</strong></td>
+            <td>Asset/structure inspections, close‑range</td>
+            <td>Site‑specific</td>
+            <td>On‑demand</td>
+            <td>Media + reports</td>
+            <td>Complements SS Tier‑3 (certified sites)</td>
+          </tr>
+          <tr>
+            <td><strong>Mapillary</strong><br><span class="muted">Street imagery + AI</span></td>
+            <td>Object extraction (e.g., traffic signs) from crowd imagery</td>
+            <td>Selective classes</td>
+            <td>Where imagery exists</td>
+            <td>API/tiles</td>
+            <td>Precedent for AI‑from‑imagery; SS focuses on <em>overhead</em></td>
+          </tr>
+          <tr>
+            <td><strong>DOT bridge clearance tables</strong></td>
+            <td>Official bridge heights</td>
+            <td>Bridges only</td>
+            <td>Varies; often sporadic</td>
+            <td>PDF/CSV/feature layers</td>
+            <td>Input to SS; we expand scope & refresh</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid" style="margin-top:18px;">
+      <div class="card">
+        <h2>SpanScout Wedge & Differentiation</h2>
+        <ul class="list-tight">
+          <li><strong>Cross‑owner scope:</strong> wires, banners, gantries, low signage—unified statewide layer.</li>
+          <li><strong>Freshness:</strong> imagery‑driven change‑detection; configurable FN ceiling & confidence bins.</li>
+          <li><strong>Actionability:</strong> route‑screening API + QA console; export to Esri, Mapbox, CSV.</li>
+          <li><strong>Verification path:</strong> on‑demand human review & partner surveys for certified numbers.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Pricing & Packaging (example)</h2>
+        <ul class="list-tight">
+          <li><strong>Tier 1:</strong> Hazard flags w/ height bins & confidence — per‑mile subscription.</li>
+          <li><strong>Add‑ons:</strong> Change‑detection refresh, reviewer packs, certified measurements.</li>
+          <li><strong>Delivery:</strong> Hosted feature layer, nightly GeoJSON, or route‑screen API.</li>
+        </ul>
+        <p class="footer"><strong>Next steps:</strong> pick a pilot corridor, confirm FN/precision targets, and stand up the feed within 4–8 weeks.</p>
+      </div>
+    </div>
+
+    <div class="footer">Internal use. This one‑pager summarizes public capabilities at a high level; product names are trademarks of their owners.</div>
+  </div>
+</body>
+</html>
